@@ -18,7 +18,7 @@ const PlatformSelector = ({ onSelectPlatform, selectedPlatform }: Props) => {
       </MenuTrigger>
       <Menu.Positioner>
         <Menu.Content>
-          {data.map((p) => (
+          {data?.results.map((p) => (
             <Menu.Item onClick={() => onSelectPlatform(p)} value={p.slug}>
               {p.name}
             </Menu.Item>
