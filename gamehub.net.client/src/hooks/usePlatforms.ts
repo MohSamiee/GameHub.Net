@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import platforms from "../data/platforms.ts";
-import type { FetchResponse } from "./useData.ts";
+import type { FetchResponse } from "../services/api-client.ts";
 import apiClient from "../services/api-client.ts";
 
 export interface Platform {
