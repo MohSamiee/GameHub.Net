@@ -14,8 +14,8 @@ interface Props {
   selectedGenre: Genre | null;
 }
 const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
-  const { data, loading, error } = useGenres();
-  if (loading) {
+  const { data, isLoading, error } = useGenres();
+  if (isLoading) {
     return <GenreListSkeleton />;
     //return <Spinner />;
   }
@@ -28,7 +28,7 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
         Genres
       </Heading>
       <List.Root>
-        {data.map((genre) => (
+        {data?.results.map((genre) => (
           <ListItem key={genre.id} paddingY="5px" listStyleType="none">
             <HStack>
               <Image

@@ -1,3 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
+import apiClient from "../services/api-client.ts";
+import type { FetchResponse } from "./useData.ts";
 import genres from "../data/genres.ts";
 export interface Genre {
   id: number;
@@ -6,6 +9,16 @@ export interface Genre {
 }
 
 //const useGenres = () => useData<Genre>("/genres");
-const useGenres = () => ({ data: genres, loading: false, error: null });
+const useGenres = () =>
+  useQuery({
+    queryKey: ["genres"],
+    queryFn: () =>
+      apiClient.get<FetchResponse<Genre>>("/genres").then(
+        (res) => res.data,
+        // console.log(res.data);
+      ),
+    staleTime: 24 * 60 * 60 * 1000, // 24 Hours
+    initialData: { count: genres.length, results: genres },
+  });
 
 export default useGenres;
