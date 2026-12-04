@@ -11,9 +11,9 @@ import { getCroppedImageUrl } from "../services/imgae-url";
 import GenreListSkeleton from "./GenreListSkeleton";
 interface Props {
   onSelectGenre: (genre: Genre) => void;
-  selectedGenre: Genre | null;
+  selectedGenreId?: number;
 }
-const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
+const GenreList = ({ onSelectGenre, selectedGenreId }: Props) => {
   const { data, isLoading, error } = useGenres();
   if (isLoading) {
     return <GenreListSkeleton />;
@@ -44,8 +44,8 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
                 justifyContent="flex-start"
                 whiteSpace="normal"
                 textAlign="left"
-                variant={selectedGenre?.id === genre.id ? "subtle" : "ghost"}
-                fontWeight={selectedGenre?.id === genre.id ? "bold" : "normal"}
+                variant={selectedGenreId === genre.id ? "subtle" : "ghost"}
+                fontWeight={selectedGenreId === genre.id ? "bold" : "normal"}
                 fontSize="lg"
                 onClick={() => onSelectGenre(genre)}
               >
