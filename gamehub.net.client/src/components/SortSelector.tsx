@@ -1,11 +1,8 @@
 import { Button, Menu, MenuTrigger } from "@chakra-ui/react";
 import { BsChevronBarDown } from "react-icons/bs";
+import useGameQueryStore from "../store";
 
-interface Props {
-  onSelectSortOrder: (sort: string) => void;
-  selectedSortOrder: string;
-}
-const SortSelector = ({ onSelectSortOrder, selectedSortOrder }: Props) => {
+const SortSelector = () => {
   const sorts = [
     { value: "", label: "Relevance" },
     { value: "-added", label: "Date Added" },
@@ -14,9 +11,11 @@ const SortSelector = ({ onSelectSortOrder, selectedSortOrder }: Props) => {
     { value: "-metacritic", label: "Popularity" },
     { value: "-rating", label: "Average Rating" },
   ];
-  const currentSortOrder = sorts.find(
-    (order) => order.value == selectedSortOrder,
-  );
+  const sortOrder = useGameQueryStore((s) => s.gameQuery.sortOrder);
+  const currentSortOrder = sorts.find((order) => order.value == sortOrder);
+
+  const setSortOrder = useGameQueryStore((s) => s.setSortOrder);
+
   return (
     <Menu.Root>
       <MenuTrigger asChild>
@@ -29,7 +28,7 @@ const SortSelector = ({ onSelectSortOrder, selectedSortOrder }: Props) => {
         <Menu.Content>
           {sorts.map((s) => (
             <Menu.Item
-              onClick={() => onSelectSortOrder(s.value)}
+              onClick={() => setSortOrder(s.value)}
               key={s.value}
               value={s.value}
             >

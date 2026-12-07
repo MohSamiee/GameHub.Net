@@ -1,16 +1,15 @@
 import { Button, Menu, MenuTrigger } from "@chakra-ui/react";
 import { BsChevronBarDown } from "react-icons/bs";
-import usePlatforms, { type Platform } from "../hooks/usePlatforms";
 import usePlatform from "../hooks/usePlatform";
-interface Props {
-  onSelectPlatform: (platform: Platform) => void;
-  selectedPlatformId?: number;
-}
-const PlatformSelector = ({ onSelectPlatform, selectedPlatformId }: Props) => {
+import usePlatforms from "../hooks/usePlatforms";
+import useGameQueryStore from "../store";
+
+const PlatformSelector = () => {
   const { data, error } = usePlatforms();
 
-  const selectedPlatformName = usePlatform(selectedPlatformId);
-
+  const platformId = useGameQueryStore((s) => s.gameQuery.platformId);
+  const selectedPlatformName = usePlatform(platformId);
+  const setPlatformId = useGameQueryStore((s) => s.setPlatformId);
   if (error) return null;
   return (
     <Menu.Root>
@@ -23,7 +22,7 @@ const PlatformSelector = ({ onSelectPlatform, selectedPlatformId }: Props) => {
       <Menu.Positioner>
         <Menu.Content>
           {data?.results.map((p) => (
-            <Menu.Item onClick={() => onSelectPlatform(p)} value={p.slug}>
+            <Menu.Item onClick={() => setPlatformId(p.id)} value={p.slug}>
               {p.name}
             </Menu.Item>
           ))}

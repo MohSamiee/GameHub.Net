@@ -1,8 +1,8 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
-import type { GameQuery } from "../App";
 import { type FetchResponse } from "../services/api-client";
 import type { Platform } from "./usePlatforms";
 import ApiClient from "../services/api-client";
+import useGameQueryStore from "../store";
 
 export interface Game {
   id: number;
@@ -14,8 +14,9 @@ export interface Game {
 }
 const apiInstance = new ApiClient<Game>("/games");
 
-const useGames = (gameQuery: GameQuery) =>
-  useInfiniteQuery<FetchResponse<Game>, Error>({
+const useGames = () => {
+  const gameQuery = useGameQueryStore((s) => s.gameQuery);
+  return useInfiniteQuery<FetchResponse<Game>, Error>({
     queryKey: ["games", gameQuery],
     initialPageParam: 1,
     queryFn: ({ pageParam }) =>
@@ -33,5 +34,6 @@ const useGames = (gameQuery: GameQuery) =>
       return lastPage.next ? allPages.length + 1 : undefined;
     },
   });
+};
 
 export default useGames;
