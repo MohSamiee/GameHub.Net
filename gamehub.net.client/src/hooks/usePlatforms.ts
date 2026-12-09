@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import platforms from "../data/platforms.ts";
 import ApiClient from "../services/api-client.ts";
-import type { Platform } from "../entities/Platform.ts";
+import type Platform from "../entities/Platform.ts";
 
 const apiInstance = new ApiClient<Platform>("/platforms/lists/parents");
 

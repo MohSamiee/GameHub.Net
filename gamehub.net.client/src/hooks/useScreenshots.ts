@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { Screenshot } from "../entities/screenshot";
+import type Screenshot from "../entities/screenshot";
 import APIClient from "../services/api-client";
 
 const useScreenshot = (gameId: number) => {
