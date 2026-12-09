@@ -14,7 +14,9 @@ const GameDetailPage = () => {
   return (
     <SimpleGrid columns={{ base: 1, md: 2 }} gap={5}>
       <GridItem>
-        <Heading>{game.name}</Heading>
+        <Heading as="h1" fontSize="5xl" marginBottom={5}>
+          {game.name}
+        </Heading>
         <ExpandableText>{game.description_raw}</ExpandableText>
         <GameAttributes game={game} />
       </GridItem>
