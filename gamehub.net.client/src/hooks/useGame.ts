@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import ApiClient from "../services/api-client";
-import type { Game } from "./useGames";
+import type { Game } from "../entities/Game";
 
 const apiInstance = new ApiClient<Game>("/games");
 

@@ -1,11 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import genres from "../data/genres.ts";
 import ApiClient from "../services/api-client.ts";
-export interface Genre {
-  id: number;
-  name: string;
-  image_background: string;
-}
+import type { Genre } from "../entities/Genre.ts";
 const apiInstance = new ApiClient<Genre>("/genres");
 //const useGenres = () => useData<Genre>("/genres");
 const useGenres = () =>
