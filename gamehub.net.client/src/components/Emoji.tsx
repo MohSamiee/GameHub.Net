@@ -1,7 +1,8 @@
 import { Image, type ImageProps } from "@chakra-ui/react";
 import bullEye from "../assets/bullseye.png";
-import thumbsUp from "../assets/like.png";
+import thumbsUp from "../assets/like.webp";
 import meh from "../assets/meh.png";
+import skip from "../assets/skip.png";
 import { ratingMap } from "../data/ratingMap";
 
 interface Props {
@@ -9,8 +10,13 @@ interface Props {
 }
 
 const Emoji = ({ rating }: Props) => {
-  if (rating < 3) return null;
+  if (rating < 1) return null;
   const emojiMap: { [key: number]: ImageProps } = {
+    1: {
+      src: skip,
+      alt: ratingMap.find((r) => r.value === 1)?.slug,
+      boxSize: "25px",
+    },
     3: {
       src: meh,
       alt: ratingMap.find((r) => r.value === 3)?.slug,
