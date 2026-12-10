@@ -7,6 +7,7 @@ import GameTrailer from "../components/GameTrailer";
 import GameScrrenshot from "../components/GameScrrenshot";
 import GameCommunityStats from "../components/GameCommunityStats";
 import RatingDistributionStat from "../components/RatingDistributionStat";
+import GameStores from "../components/GameStore";
 
 const GameDetailPage = () => {
   const { slug } = useParams();
@@ -29,6 +30,7 @@ const GameDetailPage = () => {
       <GridItem>
         <GameTrailer gameId={game.id} />
         <GameScrrenshot gameId={game.id} />
+        <GameStores game={game} />
       </GridItem>
     </SimpleGrid>
   );

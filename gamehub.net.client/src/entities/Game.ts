@@ -1,6 +1,7 @@
 import type Genre from "./Genre";
 import type Platform from "./Platform";
 import type Publisher from "./publiser";
+import type { GameStore } from "./Store";
 
 export default interface Game {
   id: number;
@@ -19,4 +20,5 @@ export default interface Game {
     count: number;
   }[];
   totalRatingCount?: number;
+  stores: GameStore[];
 }
