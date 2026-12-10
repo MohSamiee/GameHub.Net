@@ -8,5 +8,12 @@ const useGame = (slug: string) =>
   useQuery({
     queryKey: ["games", slug],
     queryFn: () => apiInstance.get(slug),
+    select: (game) => ({
+      ...game,
+      totalRatingCount: game.ratings.reduce(
+        (total, rating) => total + rating.count,
+        0,
+      ),
+    }),
   });
 export default useGame;

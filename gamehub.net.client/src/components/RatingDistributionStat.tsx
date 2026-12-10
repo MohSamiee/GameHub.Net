@@ -16,16 +16,12 @@ const RatingDistributionStat = ({ game }: Props) => {
       borderColor: "gray.500",
     },
   } satisfies SystemStyleObject;
-
-  const totalRateCount = game.ratings.reduce(
-    (total, rating) => total + rating.count,
-    0,
-  );
+  if (game.totalRatingCount == 0) return null;
   return (
     <>
       <HStack
         width="full"
-        height={10}
+        height={12}
         gap={0}
         overflow="hidden"
         borderRadius={5}
@@ -33,7 +29,9 @@ const RatingDistributionStat = ({ game }: Props) => {
         {ratingMap.map((r) => {
           const count =
             game.ratings.find((rating) => rating.id === r.value)?.count ?? 0;
-          const percent = totalRateCount ? (count / totalRateCount) * 100 : 0;
+          const percent = game.totalRatingCount
+            ? (count / game.totalRatingCount) * 100
+            : 0;
 
           return (
             <Box
@@ -45,7 +43,7 @@ const RatingDistributionStat = ({ game }: Props) => {
               overflow="hidden"
             >
               <Box position="absolute" bottom="-4px" left="-4px">
-                <Emoji rating={r.value <= 3 ? 0 : r.value} />
+                <Emoji rating={percent <= 10 ? 0 : r.value} />
               </Box>
             </Box>
           );
@@ -57,7 +55,13 @@ const RatingDistributionStat = ({ game }: Props) => {
             game.ratings.find((rating) => rating.id === r.value)?.count ?? 0;
 
           return (
-            <HStack key={r.value} gap={2} fontSize="sm" css={ratingLegendStyle}>
+            <HStack
+              key={r.value}
+              gap={2}
+              fontSize="sm"
+              css={ratingLegendStyle}
+              columns={4}
+            >
               <Box boxSize="10px" borderRadius="full" bgColor={r.color} />
               <Text fontWeight="bold">{r.description}</Text>
               <Text color="fg.muted">{count.toLocaleString()}</Text>

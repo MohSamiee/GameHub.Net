@@ -18,10 +18,6 @@ const GameCommunityStats = ({ game }: Props) => {
     paddingStart: 3,
   } satisfies SystemStyleObject;
 
-  const totalRateCount = game.ratings.reduce(
-    (total, rating) => total + rating.count,
-    0,
-  );
   const ratingTitle =
     ratingMap.find((r) => r.value === game.rating_top)?.description ??
     "Unrated";
@@ -37,17 +33,9 @@ const GameCommunityStats = ({ game }: Props) => {
             </HStack>
           }
         >
-          {totalRateCount}
+          {game.totalRatingCount}
         </DefinitionItem>
       </GridItem>
-
-      {/* <GridItem css={dividerStyle}>
-        <DefinitionItem term="Platforms">2</DefinitionItem>
-      </GridItem>
-
-      <GridItem css={dividerStyle}>
-        <DefinitionItem term="Platforms">3</DefinitionItem>
-      </GridItem> */}
     </SimpleGrid>
   );
 };

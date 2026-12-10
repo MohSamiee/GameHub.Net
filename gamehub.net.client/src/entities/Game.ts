@@ -18,4 +18,5 @@ export default interface Game {
     title: string;
     count: number;
   }[];
+  totalRatingCount?: number;
 }
