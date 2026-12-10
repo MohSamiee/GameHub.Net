@@ -5,6 +5,7 @@ import GameAttributes from "../components/GameAttributes";
 import useGame from "../hooks/useGame";
 import GameTrailer from "../components/GameTrailer";
 import GameScrrenshot from "../components/GameScrrenshot";
+import GameCommunityStats from "../components/GameCommunityStats";
 
 const GameDetailPage = () => {
   const { slug } = useParams();
@@ -17,6 +18,7 @@ const GameDetailPage = () => {
         <Heading as="h1" fontSize="5xl" marginBottom={5}>
           {game.name}
         </Heading>
+        <GameCommunityStats game={game} />
         <ExpandableText>{game.description_raw}</ExpandableText>
         <GameAttributes game={game} />
       </GridItem>

@@ -2,7 +2,7 @@ import { Box, Heading } from "@chakra-ui/react";
 import type { ReactNode } from "react";
 
 interface Props {
-  term: string;
+  term: ReactNode;
   children: ReactNode | ReactNode[];
 }
 const DefinitionItem = ({ term, children }: Props) => {

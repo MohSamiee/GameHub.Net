@@ -13,4 +13,9 @@ export default interface Game {
   description_raw: string;
   genres: Genre[];
   publishers: Publisher[];
+  ratings: {
+    id: number;
+    title: string;
+    count: number;
+  }[];
 }
